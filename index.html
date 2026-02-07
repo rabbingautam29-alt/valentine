@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine's Day 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #c1121f, #780000);
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.container {
+  background: rgba(255,255,255,0.22);
+  backdrop-filter: blur(14px);
+  padding: 35px 28px 40px;
+  border-radius: 28px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+  text-align: center;
+  z-index: 5;
+  max-width: 360px;
+  position: relative;
+}
+
+h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.9rem;
+  margin-bottom: 4px;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 18px;
+  font-weight: 400;
+}
+
+p {
+  font-size: 1.1rem;
+  margin: 18px 0 22px;
+}
+
+.slideshow {
+  width: 100%;
+  height: 170px;
+  border-radius: 18px;
+  overflow: hidden;
+  margin: 10px 0 22px;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 1s ease;
+}
+
+.buttons {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+}
+
+button {
+  padding: 14px 28px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.yes {
+  background: linear-gradient(135deg, #9d4edd, #c77dff);
+  color: white;
+}
+
+.no {
+  background: white;
+  color: #780000;
+  position: relative;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  bottom: -30px;
+  font-size: 22px;
+  animation: floatUp linear forwards;
+}
+
+/* Balloon with face */
+.balloon {
+  position: absolute;
+  bottom: -120px;
+  width: 70px;
+  height: 90px;
+  border-radius: 50%;
+  background: url('par.jpg') center/cover no-repeat;
+  animation: floatUp linear forwards;
+}
+
+/* Rose petals */
+.petal {
+  position: absolute;
+  top: -40px;
+  font-size: 20px;
+  animation: fall linear forwards;
+}
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  animation: fall linear forwards;
+  z-index: 999;
+  transform: rotate(0deg);
+}
+
+@keyframes floatUp {
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+
+@keyframes fall {
+  to { transform: translateY(120vh) rotate(360deg); opacity: 0; }
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.modal-content {
+  background: white;
+  color: #780000;
+  padding: 30px;
+  border-radius: 28px;
+  max-width: 340px;
+  text-align: center;
+  animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Animated heart + typewriter message */
+.big-heart {
+  font-size: 70px;
+  animation: heartbeat 1.2s infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.15); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.love-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.3rem;
+  line-height: 1.6;
+  text-align: center;
+  display: inline-block;
+  white-space: pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Happy Valentine's Day</h1>
+  <h2>Prakriti 💜</h2>
+
+  <div class="slideshow" id="slideshow"></div>
+
+  <p>Will you be my Valentine?</p>
+
+  <div class="buttons">
+    <button class="yes" onclick="sayYes()">Yes 💕</button>
+    <button class="no" onmouseover="moveNo()">No 🙈</button>
+  </div>
+</div>
+
+<div class="modal" id="loveModal">
+  <div class="modal-content">
+    <div class="big-heart">💜</div>
+    <div class="love-text" id="loveText"></div>
+  </div>
+</div>
+
+<!-- Background music -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById('bgMusic');
+
+// Mobile-friendly autoplay
+document.body.addEventListener('click', () => music.play(), { once: true });
+
+// Slideshow
+const images = ['1.jpeg','2.jpeg','3.jpeg','4.jpeg','5.jpeg'];
+let index = 0;
+const slideshow = document.getElementById('slideshow');
+
+function changeSlide() {
+  slideshow.style.opacity = 0;
+  setTimeout(() => {
+    slideshow.style.backgroundImage = `url('${images[index]}')`;
+    slideshow.style.opacity = 1;
+    index = (index + 1) % images.length;
+  }, 600);
+}
+changeSlide();
+setInterval(changeSlide, 3000);
+
+// Hearts
+setInterval(() => {
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.innerText = '💜';
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.animationDuration = 5 + Math.random()*5 + 's';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),10000);
+}, 500);
+
+// Balloons
+setInterval(() => {
+  const b = document.createElement('div');
+  b.className = 'balloon';
+  b.style.left = Math.random()*100 + 'vw';
+  b.style.animationDuration = 7 + Math.random()*6 + 's';
+  document.body.appendChild(b);
+  setTimeout(()=>b.remove(),13000);
+}, 1400);
+
+// Petals
+function createPetal() {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.innerText = '🌹';
+  p.style.left = Math.random()*100 + 'vw';
+  p.style.animationDuration = 6 + Math.random()*6 + 's';
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),12000);
+}
+
+// Confetti
+function createConfetti() {
+  const emojis = ['✨','💖','💜','💫','🌟','💌','💘'];
+  const c = document.createElement('div');
+  c.className = 'confetti';
+  c.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+  c.style.left = Math.random()*100 + 'vw';
+  c.style.fontSize = 15 + Math.random()*20 + 'px';
+  c.style.transform = `rotate(${Math.random()*360}deg)`;
+  c.style.animationDuration = 4 + Math.random()*4 + 's';
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),12000);
+}
+
+// Typewriter effect
+function typeMessage(element, message, speed=30) {
+  let i = 0;
+  element.innerHTML = '';
+  const interval = setInterval(()=>{
+    if(i<message.length){
+      element.innerHTML += message[i];
+      i++;
+    } else clearInterval(interval);
+  }, speed);
+}
+
+// Say Yes
+function sayYes() {
+  document.getElementById('loveModal').style.display = 'flex';
+  
+  // Rose petals
+  for(let i=0;i<45;i++) setTimeout(createPetal,i*120);
+  
+  // Confetti
+  for(let i=0;i<60;i++) setTimeout(createConfetti,i*100);
+  
+  // Full personalized message
+  const message = `I know Mutu, I had not been good to you for some time, but I promise I will be a better person. I love you the most, Mutu. 
+Here is a small song lyrics just for you:
+
+भरम म मह तधा हुनछु टिमि बाता
+जसै कि गुलियो छुटिन काइले चिनी बाता
+सुखा च जीवन तिमि पानी बनिदेउ
+काइले आङ्गलो मा बाधा कैले गली गरिदेउ
+
+खली कहाली लागछ राज्ये खाई किन हो कुन
+तिमि आउ के न सोची मेरो रानी बनिदेउ
+माया ढुंगा खोज्दा देउता हेना हिरा खोज्दा मोती पाये
+लोभी हैना मान आफनै आखा हुन दोशी प्रार्थना
+
+You are the world to me, I had never been this happy before. What you have done for me means the world to me.
+I have always loved you and you will always be my number one. Please be my number one till I lose my last breath.
+Happy Valentine’s Day, Mutu 💜
+You mean the world to me.`;
+
+  typeMessage(document.getElementById('loveText'), message, 30);
+
+  // Play background music if not already playing
+  if(music.paused) music.play();
+}
+
+// Move No button
+function moveNo() {
+  const btn = document.querySelector('.no');
+  btn.style.position = 'absolute';
+  btn.style.left = Math.random()*(window.innerWidth-100)+'px';
+  btn.style.top = Math.random()*(window.innerHeight-60)+'px';
+}
+</script>
+</body>
+</html>
